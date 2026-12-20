@@ -2,6 +2,10 @@
 
 A private, local-first personal performance website for nutrition, marathon training, activity logging, recovery, analytics and routines.
 
+## Color Scheme Update
+
+This project has been updated with a modern grey color scheme (from the original green) and is now version-controlled with Git for easy collaboration and change tracking.
+
 ## Run it on Windows (easiest)
 
 1. Extract the ZIP completely. Do not run the files while still inside the ZIP viewer.
@@ -18,6 +22,41 @@ A private, local-first personal performance website for nutrition, marathon trai
 If the `py` command is unavailable, try `python start.py`. Install Python 3 from https://www.python.org/downloads/ if needed. On macOS/Linux, run `python3 start.py`.
 
 Alternative: double-click `index.html` to open the static app without a server. Browser storage for file URLs differs across browsers, and offline installation needs a secure origin, so the localhost method is recommended. There is no Node installation, npm build, cloud account, or paid API required for normal use.
+
+## Multi-Device Access & Git Setup
+
+### Local Editing (All Devices)
+- All data is stored locally in browser storage—no backend required
+- Use **Settings → Download JSON backup** to sync data across devices
+- Use **Settings → Restore** to load a backup on another device
+- Keep regular backups in your git repository or cloud storage
+
+### Version Control with Git
+Initialize and commit changes:
+```bash
+git add .
+git commit -m "Your descriptive message"
+```
+
+Track changes across editing sessions:
+```bash
+git log --oneline
+git diff HEAD~1
+```
+
+Connect to GitHub for cloud backup:
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/heist-performance.git
+git branch -M main
+git push -u origin main
+```
+
+### Responsive Design
+The app is fully responsive and works on:
+- Desktop (Windows, Mac, Linux)
+- Tablets (iPad, Android tablets)
+- Mobile phones (iOS, Android)
+- Uses localStorage which persists across sessions on all devices
 
 ## First session
 
@@ -67,7 +106,7 @@ If both manual individual meals and imported daily nutrition summaries exist for
 | File | Role |
 |---|---|
 | index.html | Application layout |
-| styles.css | Responsive interface, desktop/mobile styling |
+| styles.css | Responsive interface, desktop/mobile styling, grey color scheme |
 | core.js | Pure date, parsing, nutrition, import, duplicate, load and plan logic |
 | app.js | UI rendering, forms, state, storage, export |
 | start.py | Local Python HTTP server |
@@ -89,3 +128,4 @@ For an actual browser smoke test, start the localhost server, install Playwright
 ## Suggested next development phase
 
 This intentionally uses plain HTML/CSS/JavaScript plus Python's standard library, rather than React/FastAPI/SQLite. That keeps it immediately runnable with no build step. If you want multi-device sync, add a SQLite backend and authentication first. Then consider a real food database search, authorized Garmin API or Strava connection, more robust calendar editing and structured workout set logging. Do not store API keys in client-side code. A future conversational AI connector is optional; the first release uses local parsers, not an LLM.
+
