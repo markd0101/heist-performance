@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),H=require('../core');
+const foods=H.foods;
+const p=H.parseMeal("170g beef, 240g rice, 1 Yoggies, unknown snack",foods);
+assert.equal(p.result.length,3);assert.equal(p.result[0].grams,170);assert.equal(p.result[2].grams,20);assert.equal(p.unknown.length,1);
+const entry=H.mealEntry(foods[0],170,'2026-12-19','Lunch');assert.equal(entry.protein,34);assert.equal(H.nutrition([entry,entry]).protein,68);
+const c=H.parseCSV('date,name\r\n2026-12-19,"Run, easy"\r\n');assert.equal(c[0].name,'Run, easy');
+const a=H.activityRows('date,type,distance_mi,duration_min\n2026-12-19,Run,4,36','auto');assert.equal(a.activities[0].miles,4);assert.equal(a.invalid,0);
+const strava=H.activityRows('Activity Date,Activity Type,Distance,Moving Time\nDec 19 2026,Run,8.04672,2700','strava');assert.equal(strava.activities[0].miles,5);assert.equal(strava.activities[0].minutes,45);assert(H.duplicate(a.activities[0],{...a.activities[0],id:'another'}));
+const plan=H.plan({start:'2026-12-21',raceDate:'2027-04-25',base:20,longRun:8,days:4,healthy:true});assert.equal(plan.weeks.at(-1).workouts.at(-1).miles,26.2);assert.equal(plan.weeks[3].phase,'Cutback');assert.equal(plan.weeks[0].miles,20);assert.throws(()=>H.plan({start:'2026-12-21',raceDate:'2027-01-01',base:20,longRun:8,days:4,healthy:true}));assert.throws(()=>H.plan({start:'2026-12-21',raceDate:'2027-04-25',base:20,longRun:8,days:4,healthy:false}));
+assert.equal(H.weekly(a.activities,'2026-12-19',1)[0].miles,4);
+assert.equal(H.loadSummary([{date:'2026-12-19',rpe:3,minutes:40}],'2026-12-19').acute,120);
+console.log('All core assertions passed.');
+const run=H.parseRun('Ran 5 miles at 8:45 pace, HR 145, RPE 4','2026-12-19');assert.equal(run.minutes,43.8);assert.equal(run.hr,145);assert.equal(run.miles,5);
+const dupHeader=H.parseCSV('Distance,Distance\n5,5000');assert.equal(dupHeader[0].distance,'5');
